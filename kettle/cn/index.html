@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>一个只会慢慢烧开的水壶｜只能盯着看的解压网页</title>
-<meta name="description" content="一只水壶慢慢烧开，约 100 秒从 25°C 到 100°C。你什么也做不了，只能盯着它，偶尔点一下看蒸汽。可切换玻璃壶、不锈钢壶、搪瓷壶、铜壶、陶壶五种水壶。">
+<meta name="description" content="A kettle slowly comes to the boil, from 25°C to 100°C in about 100 seconds. You can do nothing but watch it, and tap it now and then for steam. Five kettles to choose from: glass, steel, enamel, copper and clay.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#14110f">
 <meta name="author" content="一个只会慢慢烧开的水壶">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="一个只会慢慢烧开的水壶">
 <meta property="og:title" content="一个只会慢慢烧开的水壶">
-<meta property="og:description" content="一只水壶慢慢烧开，你什么也做不了，只能盯着它，偶尔点一下看蒸汽。">
+<meta property="og:description" content="A kettle slowly comes to the boil. You can do nothing but watch it, and tap it now and then for steam.">
 <meta property="og:url" content="https://jsazhushou.cn/kettle/cn">
 <meta property="og:image" content="https://jsazhushou.cn/kettle/kettle-og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="一个只会慢慢烧开的水壶">
-<meta name="twitter:description" content="一只水壶慢慢烧开，你什么也做不了，只能盯着它，偶尔点一下看蒸汽。">
+<meta name="twitter:description" content="A kettle slowly comes to the boil. You can do nothing but watch it, and tap it now and then for steam.">
 <meta name="twitter:image" content="https://jsazhushou.cn/kettle/kettle-og.png">
 
 <!-- 结构化数据：写在初始 HTML 里，不靠 JS 注入 -->
@@ -77,11 +77,11 @@
         "priceCurrency": "CNY"
       },
       "featureList": [
-        "约 100 秒烧开一壶水",
-        "点击水壶喷出蒸汽",
-        "五种水壶可切换：玻璃壶、不锈钢壶、搪瓷壶、铜壶、陶壶",
-        "窗外天色随时间从傍晚走到深夜",
-        "实时合成的火焰与蒸汽音效"
+        "Boils a pot of water in about 100 seconds",
+        "Tap the kettle for a puff of steam",
+        "Five kettles to switch between: glass, steel, enamel, copper and clay",
+        "The sky outside drifts from dusk to night",
+        "Live-synthesised flame and steam sounds"
       ]
     }
   ]
@@ -141,6 +141,8 @@
   .hint.dim{opacity:.35}
 
   .corner{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px}
+  .corner #share{display:inline-flex;align-items:center;justify-content:center;padding:0;width:34px;height:34px}
+  .corner #share svg{display:block}
 
   /* 语言切换：顶部最右侧，两段式 */
   .lang{
@@ -258,8 +260,8 @@
 </noscript>
 
 <nav class="lang" aria-label="Language">
-  <a href="../en/" data-lang="en" hreflang="en">EN</a>
-  <a href="../cn/" data-lang="zh-CN" hreflang="zh-CN">中文</a>
+  <a href="en/" data-lang="en" hreflang="en">EN</a>
+  <a href="cn/" data-lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 
 <div class="top">
@@ -270,10 +272,10 @@
 <div class="readout">
   <div class="temp"><span id="temp">25</span><small>°C</small></div>
   <div class="bar"><i id="bar"></i></div>
-  <div class="phase" id="phase" data-i18n="phaseCold">水还是凉的。</div>
+  <div class="phase" id="phase" data-i18n="phaseCold">The water is still cold.</div>
 </div>
 
-<div class="hint" id="hint" data-i18n="hint">偶尔点一下水壶，看蒸汽</div>
+<div class="hint" id="hint" data-i18n="hint">Tap the kettle now and then for steam</div>
 
 <div class="stats" id="stats"></div>
 
@@ -283,6 +285,9 @@
   <button id="theme" aria-pressed="false">浅色</button>
   <button id="again" hidden>换一壶水</button>
   <button id="sound" aria-pressed="false">声音：关</button>
+  <button id="share" type="button" data-i18n-aria="shareLabel">
+    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -327,6 +332,8 @@
       themeToastLight: 'Switched to the light kitchen.',
       themeToastDark: 'Switched to the dark kitchen.',
       again: 'New pot of water',
+      shareLabel: 'Share on X',
+      shareText: 'I made a web page where a kettle slowly boils, 100 seconds. You can do nothing but watch it.',
       soundOn: 'Sound: on',
       soundOff: 'Sound: off',
       pickerLabel: 'Choose a kettle',
@@ -395,6 +402,8 @@
       themeToastLight: '换成了浅色的厨房。',
       themeToastDark: '换成了深色的厨房。',
       again: '换一壶水',
+      shareLabel: '分享到 X',
+      shareText: '我做了一个网页，一只水壶慢慢烧开，100 秒。你什么也做不了，只能盯着它。',
       soundOn: '声音：开',
       soundOff: '声音：关',
       pickerLabel: '选择水壶',
@@ -484,6 +493,7 @@
   const btnAgain = document.getElementById('again');
   const btnSound = document.getElementById('sound');
   const btnTheme = document.getElementById('theme');
+  const btnShare = document.getElementById('share');
 
   // 渲染正文内容区（爬虫和读屏器可读，画面上不占位）
   (function renderAbout() {
@@ -781,6 +791,13 @@
   btnTheme.addEventListener('click', () => setTheme(THEME === 'light' ? 'dark' : 'light', true));
   setTheme(THEME, false);
   btnSound.addEventListener('click', () => setSound(!audio.on));
+
+  // 分享到 X：文案随当前语言，链接指向当前语言页
+  btnShare.addEventListener('click', () => {
+    const url = location.origin + location.pathname.replace(/\/(en|cn)\/?$/, '/');
+    const q = new URLSearchParams({ text: t('shareText'), url });
+    window.open('https://twitter.com/intent/tweet?' + q.toString(), '_blank', 'noopener,noreferrer');
+  });
 
   function toScene(cx, cy) { return { x: (cx - ox) / scale, y: (cy - oy) / scale }; }
 
