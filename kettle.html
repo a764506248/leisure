@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一个只会慢慢烧开的水壶｜只能盯着看的解压网页</title>
+<meta name="description" content="一只水壶慢慢烧开，约 100 秒从 25°C 到 100°C。你什么也做不了，只能盯着它，偶尔点一下看蒸汽。有玻璃壶、不锈钢壶、搪瓷壶、铜壶、陶壶五种可选。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#14110f">
+<meta name="author" content="一个只会慢慢烧开的水壶">
+<link rel="canonical" href="https://example.com/kettle.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="一个只会慢慢烧开的水壶">
+<meta property="og:title" content="一个只会慢慢烧开的水壶">
+<meta property="og:description" content="一只水壶慢慢烧开，你什么也做不了，只能盯着它，偶尔点一下看蒸汽。">
+<meta property="og:url" content="https://example.com/kettle.html">
+<meta property="og:image" content="https://example.com/kettle-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一只玻璃水壶在灶火上冒着蒸汽">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一个只会慢慢烧开的水壶">
+<meta name="twitter:description" content="一只水壶慢慢烧开，你什么也做不了，只能盯着它，偶尔点一下看蒸汽。">
+<meta name="twitter:image" content="https://example.com/kettle-og.png">
+
+<!-- 结构化数据：写在初始 HTML 里，不靠 JS 注入 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://example.com/#website",
+      "url": "https://example.com/",
+      "name": "一个只会慢慢烧开的水壶",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://example.com/kettle.html#webpage",
+      "url": "https://example.com/kettle.html",
+      "name": "一个只会慢慢烧开的水壶",
+      "description": "一只水壶慢慢烧开，约 100 秒从 25°C 到 100°C。你什么也做不了，只能盯着它，偶尔点一下看蒸汽。",
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": "https://example.com/#website" },
+      "primaryImageOfPage": { "@id": "https://example.com/kettle.html#primaryimage" }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://example.com/kettle.html#primaryimage",
+      "url": "https://example.com/kettle-og.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "一只玻璃水壶在灶火上冒着蒸汽"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://example.com/kettle.html#app",
+      "name": "一个只会慢慢烧开的水壶",
+      "url": "https://example.com/kettle.html",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "zh-CN",
+      "description": "一只水壶慢慢烧开，约 100 秒从 25°C 到 100°C。只能盯着看，偶尔点一下看蒸汽，可切换五种水壶。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "约 100 秒烧开一壶水",
+        "点击水壶喷出蒸汽",
+        "五种水壶可切换：玻璃壶、不锈钢壶、搪瓷壶、铜壶、陶壶",
+        "窗外天色随时间从傍晚走到深夜",
+        "实时合成的火焰与蒸汽音效"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#f3e9dc; --ink2:#b9a996; --ink3:#7d7064;
+    --accent:#ffb35c;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:#14110f;color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+    overflow:hidden;-webkit-tap-highlight-color:transparent;
+    user-select:none;-webkit-user-select:none;
+  }
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+
+  .top{position:fixed;left:0;right:0;top:max(22px,env(safe-area-inset-top));text-align:center;pointer-events:none;padding:0 20px}
+  .top h1{margin:0;font-size:clamp(17px,2.4vw,22px);font-weight:600;letter-spacing:.14em;color:var(--ink)}
+  .top p{margin:8px 0 0;font-size:13px;letter-spacing:.1em;color:var(--ink3)}
+
+  .readout{
+    position:fixed;left:0;right:0;bottom:max(74px,calc(env(safe-area-inset-bottom) + 74px));
+    text-align:center;pointer-events:none;padding:0 20px;
+  }
+  .temp{font-variant-numeric:tabular-nums;font-size:clamp(40px,7vw,64px);font-weight:200;letter-spacing:.02em;line-height:1}
+  .temp small{font-size:.38em;font-weight:400;color:var(--ink2);margin-left:.25em;letter-spacing:.08em}
+  .phase{margin-top:10px;font-size:14px;letter-spacing:.14em;color:var(--ink2);min-height:1.4em;transition:opacity .6s}
+  .bar{width:min(220px,52vw);height:2px;margin:14px auto 0;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5aa9e6,#ffb35c 70%,#ff6b3d);transition:width .4s linear}
+
+  .hint{
+    position:fixed;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 28px));
+    text-align:center;font-size:12px;letter-spacing:.16em;color:var(--ink3);pointer-events:none;
+    transition:opacity .8s;
+  }
+  .hint.dim{opacity:.35}
+
+  .corner{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px}
+  .picker{
+    position:fixed;left:max(18px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .picker button{
+    display:flex;align-items:center;gap:10px;
+    background:none;border:0;padding:7px 10px;border-radius:999px;
+    color:var(--ink3);font-size:12px;letter-spacing:.1em;
+    transition:color 160ms var(--ease),background-color 160ms var(--ease);
+  }
+  .picker button::before{
+    content:"";width:7px;height:7px;border-radius:50%;flex:none;
+    border:1px solid currentColor;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);
+  }
+  .picker button:hover{color:var(--ink2)}
+  .picker button[aria-checked="true"]{color:var(--ink);background:rgba(255,255,255,.05)}
+  .picker button[aria-checked="true"]::before{background:var(--accent);border-color:var(--accent)}
+  button{
+    font:inherit;font-size:12px;letter-spacing:.1em;color:var(--ink2);
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    padding:8px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;
+  }
+  button:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button[hidden]{display:none}
+
+  .stats{
+    position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));
+    font-size:11px;letter-spacing:.1em;color:var(--ink3);line-height:1.7;font-variant-numeric:tabular-nums;
+  }
+  .toast{
+    position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);
+    font-size:13px;letter-spacing:.14em;color:var(--ink);
+    background:rgba(20,17,15,.72);border:1px solid rgba(255,255,255,.1);
+    padding:10px 16px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .4s;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1}
+
+  /* 正文内容区：对爬虫、读屏器可见，画面上不占位 */
+  .about{
+    position:absolute;left:-9999px;top:0;width:1px;height:1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  @media (max-width:520px){
+    .top{text-align:left;padding-right:104px}
+    .stats{bottom:auto;top:max(78px,calc(env(safe-area-inset-top) + 78px));left:0;right:0;text-align:left;padding:0 20px}
+    .corner{bottom:auto;top:max(104px,calc(env(safe-area-inset-top) + 104px));right:12px}
+    .picker{top:max(140px,calc(env(safe-area-inset-top) + 140px));left:0;right:0;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 4px;padding:0 10px}
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="800" role="img" aria-label="一只正在慢慢烧开的水壶：水从 25°C 慢慢烧到 100°C，壶底冒出气泡，壶嘴冒着蒸汽"></canvas>
+
+<noscript>
+  <p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:24px;text-align:center;line-height:1.8">
+    这个网页需要启用 JavaScript 才能运行。<br>
+    它做的是一件很简单的事：一只水壶在灶火上慢慢烧开，约 100 秒从 25°C 烧到 100°C，你只能盯着它看，偶尔点一下壶身，会喷出一股蒸汽。
+  </p>
+</noscript>
+
+<div class="top">
+  <h1>一个只会慢慢烧开的水壶</h1>
+  <p>你什么也做不了，只能盯着它。</p>
+</div>
+
+<div class="readout">
+  <div class="temp"><span id="temp">25</span><small>°C</small></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="phase" id="phase">水还是凉的。</div>
+</div>
+
+<div class="hint" id="hint">偶尔点一下水壶，看蒸汽</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="picker" id="picker" role="radiogroup" aria-label="选择水壶"></div>
+
+<div class="corner">
+  <button id="again" hidden>换一壶水</button>
+  <button id="sound" aria-pressed="false">声音：关</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<main class="about">
+  <h2>这个网页做什么</h2>
+  <p>一只水壶在灶火上慢慢烧开，从 25°C 到 100°C 大约需要 100 秒。你什么也做不了，只能盯着它看。</p>
+  <p>水凉的时候，壶里很安静。慢慢热起来之后，壶底开始冒小泡，越往后气泡越密、越大，水面开始翻滚。快开的时候壶嘴冒出蒸汽，烧开之后壶盖会轻轻跳动。</p>
+  <p>你唯一能做的事，是偶尔点一下壶身（或者按空格键），壶嘴会喷出一股蒸汽。水越热，喷得越多。水还是凉的时候点它，冒不出蒸汽。</p>
+
+  <h2>五种水壶</h2>
+  <ul>
+    <li>玻璃壶：唯一能看见水和气泡的壶。</li>
+    <li>不锈钢壶：上下收窄的直筒，顶部提梁。</li>
+    <li>搪瓷壶：圆润的鼓形，奶白色。</li>
+    <li>铜壶：下方上尖的钟形，橙铜色。</li>
+    <li>陶壶：矮胖的球形，陶土色，腰上一圈釉线。</li>
+  </ul>
+  <p>在页面左侧点名字就能换壶，水温和进度不受影响，换的只是壶。</p>
+
+  <h2>其他细节</h2>
+  <ul>
+    <li>墙上的挂钟显示你真实的本地时间。</li>
+    <li>窗外的天色会随时间慢慢从傍晚走到深夜，大约 5 分钟走完。</li>
+    <li>声音默认关闭，右下角可以打开：火焰的低鸣、蒸汽的嘶嘶声和气泡破裂的声音都是实时合成的。</li>
+    <li>页面左下角记着你烧开了几壶、盯着它看了多久，存在浏览器本地。</li>
+    <li>系统开启「减少动态效果」时，火焰不闪烁，气泡和蒸汽会减少。</li>
+  </ul>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- 基础 ----------
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  const params = new URLSearchParams(location.search);
+  const FAST = Math.max(1, Number(params.get('fast')) || 1);   // 仅用于调试加速
+
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const elTemp = document.getElementById('temp');
+  const elBar = document.getElementById('bar');
+  const elPhase = document.getElementById('phase');
+  const elHint = document.getElementById('hint');
+  const elStats = document.getElementById('stats');
+  const elToast = document.getElementById('toast');
+  const btnAgain = document.getElementById('again');
+  const btnSound = document.getElementById('sound');
+
+  // ---------- 状态 ----------
+  const COLD = 25, BOIL = 100;
+  const HEAT_RATE = 0.75;          // °C / 秒：约 100 秒烧开
+  const S = {
+    temp: COLD,
+    flame: 0,                      // 0..1
+    phase: 'heating',              // heating | boiling | cooling
+    boilTimer: 0,
+    time: 0,
+    stared: 0,
+    boiled: 0,
+    lid: 0,
+    puffs: 0,
+  };
+
+  // 持久化的小统计
+  try {
+    const saved = JSON.parse(localStorage.getItem('kettle.v1') || '{}');
+    if (Number.isFinite(saved.stared)) S.stared = saved.stared;
+    if (Number.isFinite(saved.boiled)) S.boiled = saved.boiled;
+  } catch (e) {}
+
+  const bubbles = [];
+  const steam = [];
+  const ripple = [];
+  const stars = [];
+  const motes = [];
+  for (let i = 0; i < 18; i++) stars.push({ x: Math.random(), y: Math.random() * 0.62, r: rand(0.5, 1.3), sp: rand(0.6, 2.2), ph: rand(0, TAU) });
+  for (let i = 0; i < 22; i++) motes.push({ x: Math.random(), y: Math.random(), sp: rand(0.004, 0.014), ph: rand(0, TAU), r: rand(0.5, 1.4) });
+
+  // ---------- 尺寸 ----------
+  let W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0;
+  const SW = 480, SH = 600;        // 场景设计尺寸
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    scale = Math.min(W / SW, H / SH);
+    ox = (W - SW * scale) / 2;
+    oy = (H - SH * scale) / 2;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // ---------- 声音 ----------
+  const audio = { ctx: null, on: false, master: null, hiss: null, rumble: null, hissGain: null, rumbleGain: null };
+
+  function initAudio() {
+    if (audio.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    audio.ctx = ac;
+
+    const master = ac.createGain();
+    master.gain.value = 0;
+    master.connect(ac.destination);
+    audio.master = master;
+
+    // 两秒白噪声，循环
+    const len = ac.sampleRate * 2;
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+
+    const mk = () => { const n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.start(); return n; };
+
+    // 蒸汽嘶嘶声
+    const hiss = mk();
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 9000;
+    const hg = ac.createGain(); hg.gain.value = 0;
+    hiss.connect(hp).connect(lp).connect(hg).connect(master);
+    audio.hiss = hiss; audio.hissGain = hg;
+
+    // 火焰低鸣
+    const rum = mk();
+    const rl = ac.createBiquadFilter(); rl.type = 'lowpass'; rl.frequency.value = 260;
+    const rg = ac.createGain(); rg.gain.value = 0;
+    rum.connect(rl).connect(rg).connect(master);
+    audio.rumble = rum; audio.rumbleGain = rg;
+  }
+
+  function setSound(on) {
+    audio.on = on;
+    btnSound.textContent = on ? '声音：开' : '声音：关';
+    btnSound.setAttribute('aria-pressed', String(on));
+    if (on) {
+      initAudio();
+      if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+      if (audio.master) audio.master.gain.setTargetAtTime(0.9, audio.ctx.currentTime, 0.2);
+    } else if (audio.master) {
+      audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.1);
+    }
+  }
+
+  function blip(freq, dur, vol) {
+    if (!audio.on || !audio.ctx) return;
+    const ac = audio.ctx, t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(freq * 1.7, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audio.master);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+
+  function puffSound(strength) {
+    if (!audio.on || !audio.ctx) return;
+    const ac = audio.ctx, t = ac.currentTime;
+    const len = Math.floor(ac.sampleRate * 0.9);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const n = ac.createBufferSource(); n.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(2200, t);
+    bp.frequency.exponentialRampToValueAtTime(5200, t + 0.7);
+    bp.Q.value = 0.7;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.16 * strength, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    n.connect(bp).connect(g).connect(audio.master);
+    n.start(t);
+  }
+
+  function clickSound() {
+    if (!audio.on || !audio.ctx) return;
+    const ac = audio.ctx, t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.exponentialRampToValueAtTime(70, t + 0.09);
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o.connect(g).connect(audio.master);
+    o.start(t); o.stop(t + 0.15);
+  }
+
+  // ---------- 交互 ----------
+  let toastTimer = 0;
+  function toast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => elToast.classList.remove('show'), 1800);
+  }
+
+  function intensity() { return clamp((S.temp - 55) / 45, 0, 1); }
+
+  function puff() {
+    S.puffs++;
+    const k = intensity();
+    if (k <= 0.02) {
+      toast('水还是凉的，冒不出蒸汽。');
+      return;
+    }
+    const n = Math.round(lerp(8, 34, k));
+    for (let i = 0; i < n; i++) {
+      steam.push({
+        x: SPOUT().x + rand(-4, 4), y: SPOUT().y + rand(-3, 3),
+        vx: rand(-34, -6), vy: rand(-120, -50) * lerp(0.7, 1.15, k),
+        r: rand(5, 11) * lerp(0.7, 1.3, k),
+        life: 0, max: rand(1.3, 2.6),
+        a: rand(0.18, 0.42) * lerp(0.5, 1, k),
+        seed: rand(0, 100),
+      });
+    }
+    puffSound(lerp(0.4, 1, k));
+    elHint.classList.add('dim');
+  }
+
+  function reset() {
+    S.temp = COLD; S.phase = 'heating'; S.boilTimer = 0; S.flame = 0;
+    bubbles.length = 0; ripple.length = 0;
+    btnAgain.hidden = true;
+    setPhase('水还是凉的。');
+  }
+
+  cv.addEventListener('pointerdown', (e) => {
+    const p = toScene(e.clientX, e.clientY);
+    if (hitKettle(p.x, p.y)) puff();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault();
+      puff();
+    } else if (e.key === 'm' || e.key === 'M') {
+      setSound(!audio.on);
+    }
+  });
+  btnAgain.addEventListener('click', reset);
+  btnSound.addEventListener('click', () => setSound(!audio.on));
+
+  function toScene(cx, cy) { return { x: (cx - ox) / scale, y: (cy - oy) / scale }; }
+
+  // ---------- 五种水壶 ----------
+  // 全部以 x=241 为中轴、壶底落在 y=452、水面在 y=300，壶嘴统一朝左上
+  const KETTLES = [
+    {
+      name: '玻璃壶',
+      body: 'glass',
+      spout: { x: 122, y: 256, dir: -1 },
+      glass: true,
+      handle: 'side',
+      tint: [150, 205, 240],
+    },
+    {
+      name: '不锈钢壶',
+      body: 'steel',
+      spout: { x: 118, y: 250, dir: -1 },
+      glass: false,
+      handle: 'top',
+      tint: [196, 208, 220],
+    },
+    {
+      name: '搪瓷壶',
+      body: 'enamel',
+      spout: { x: 116, y: 262, dir: -1 },
+      glass: false,
+      handle: 'side',
+      tint: [255, 214, 224],
+    },
+    {
+      name: '铜壶',
+      body: 'copper',
+      spout: { x: 114, y: 246, dir: -1 },
+      glass: false,
+      handle: 'top',
+      tint: [240, 170, 110],
+    },
+    {
+      name: '陶壶',
+      body: 'clay',
+      spout: { x: 126, y: 268, dir: -1 },
+      glass: false,
+      handle: 'side',
+      tint: [214, 190, 168],
+    },
+  ];
+
+  let KIND = 0;
+  try {
+    const k = Number(localStorage.getItem('kettle.kind'));
+    if (Number.isInteger(k) && k >= 0 && k < KETTLES.length) KIND = k;
+  } catch (e) {}
+  if (params.get('kind')) KIND = clamp(Number(params.get('kind')) || 0, 0, KETTLES.length - 1);
+
+  const K = () => KETTLES[KIND];
+  const BODY = { x1: 150, x2: 332, y1: 244, y2: 456 };
+  const WATER_TOP = 300;
+  function SPOUT() { return K().spout; }
+
+  function hitKettle(x, y) {
+    return x > BODY.x1 - 40 && x < BODY.x2 + 50 && y > BODY.y1 - 40 && y < BODY.y2 + 10;
+  }
+
+  // 选择器
+  const elPicker = document.getElementById('picker');
+  KETTLES.forEach((k, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.textContent = k.name;
+    b.addEventListener('click', () => setKind(i));
+    elPicker.appendChild(b);
+  });
+
+  function setKind(i) {
+    if (i === KIND) return;
+    KIND = i;
+    try { localStorage.setItem('kettle.kind', String(i)); } catch (e) {}
+    [...elPicker.children].forEach((b, j) => b.setAttribute('aria-checked', String(j === i)));
+    clickSound();
+    toast('换成了' + KETTLES[i].name + '。');
+  }
+  [...elPicker.children].forEach((b, j) => b.setAttribute('aria-checked', String(j === KIND)));
+
+  // 壶身轮廓
+  function bodyPath() {
+    const kind = K().body;
+    ctx.beginPath();
+    if (kind === 'glass') {
+      ctx.moveTo(176, 452);
+      ctx.lineTo(306, 452);
+      ctx.quadraticCurveTo(326, 452, 327, 430);
+      ctx.bezierCurveTo(331, 364, 342, 322, 331, 290);
+      ctx.bezierCurveTo(322, 262, 302, 250, 286, 248);
+      ctx.lineTo(196, 248);
+      ctx.bezierCurveTo(180, 250, 160, 262, 151, 290);
+      ctx.bezierCurveTo(140, 322, 151, 364, 155, 430);
+      ctx.quadraticCurveTo(156, 452, 176, 452);
+    } else if (kind === 'steel') {
+      // 上下收窄的直筒
+      ctx.moveTo(190, 452);
+      ctx.lineTo(292, 452);
+      ctx.quadraticCurveTo(310, 452, 312, 436);
+      ctx.lineTo(318, 300);
+      ctx.quadraticCurveTo(319, 262, 290, 250);
+      ctx.lineTo(192, 250);
+      ctx.quadraticCurveTo(163, 262, 164, 300);
+      ctx.lineTo(170, 436);
+      ctx.quadraticCurveTo(172, 452, 190, 452);
+    } else if (kind === 'enamel') {
+      // 圆润的鼓形
+      ctx.moveTo(184, 452);
+      ctx.lineTo(298, 452);
+      ctx.bezierCurveTo(346, 440, 352, 300, 300, 252);
+      ctx.lineTo(182, 252);
+      ctx.bezierCurveTo(130, 300, 136, 440, 184, 452);
+    } else if (kind === 'copper') {
+      // 下方上尖的钟形
+      ctx.moveTo(172, 452);
+      ctx.lineTo(310, 452);
+      ctx.quadraticCurveTo(330, 452, 326, 430);
+      ctx.bezierCurveTo(318, 372, 306, 300, 280, 256);
+      ctx.quadraticCurveTo(272, 246, 256, 246);
+      ctx.lineTo(226, 246);
+      ctx.quadraticCurveTo(210, 246, 202, 256);
+      ctx.bezierCurveTo(176, 300, 164, 372, 156, 430);
+      ctx.quadraticCurveTo(152, 452, 172, 452);
+    } else {
+      // 陶壶：矮胖的球形
+      ctx.moveTo(186, 452);
+      ctx.lineTo(296, 452);
+      ctx.bezierCurveTo(356, 448, 360, 330, 296, 286);
+      ctx.quadraticCurveTo(288, 262, 272, 260);
+      ctx.lineTo(210, 260);
+      ctx.quadraticCurveTo(194, 262, 186, 286);
+      ctx.bezierCurveTo(122, 330, 126, 448, 186, 452);
+    }
+    ctx.closePath();
+  }
+
+  // ---------- 文字 ----------
+  let phaseText = '';
+  function setPhase(t) {
+    if (t === phaseText) return;
+    phaseText = t;
+    elPhase.textContent = t;
+  }
+
+  function phaseFor(temp, phase) {
+    if (phase === 'boiling') return '水开了。';
+    if (phase === 'cooling') return '水开了，正在慢慢变凉。';
+    if (temp < 34) return '水还是凉的。';
+    if (temp < 58) return '水慢慢热起来了。';
+    if (temp < 82) return '壶底开始冒小泡。';
+    if (temp < 96) return '水在翻滚，快开了。';
+    return '就要开了。';
+  }
+
+  function fmt(sec) {
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ' 分 ' + String(s).padStart(2, '0') + ' 秒';
+  }
+
+  function save() {
+    try { localStorage.setItem('kettle.v1', JSON.stringify({ stared: S.stared, boiled: S.boiled })); } catch (e) {}
+  }
+
+  // ---------- 模拟 ----------
+  function update(dt) {
+    S.time += dt;
+    S.stared += dt;
+    const k = intensity();
+
+    if (S.phase === 'heating') {
+      S.flame = Math.min(1, S.flame + dt * 0.9);
+      S.temp += HEAT_RATE * FAST * dt;
+      if (S.temp >= BOIL) {
+        S.temp = BOIL; S.phase = 'boiling'; S.boilTimer = 0;
+        S.boiled++;
+        btnAgain.hidden = false;
+        save();
+      }
+    } else if (S.phase === 'boiling') {
+      S.boilTimer += dt;
+      S.flame = Math.max(0, S.flame - dt * 0.5);
+      if (S.boilTimer > 9) S.phase = 'cooling';
+    } else if (S.phase === 'cooling') {
+      S.flame = Math.max(0, S.flame - dt);
+      S.temp = Math.max(38, S.temp - 0.085 * dt);
+    }
+
+    S.lid = S.temp > 97 ? Math.min(1, S.lid + dt * 2) : Math.max(0, S.lid - dt * 2);
+
+    // 气泡
+    const rate = k * k * 46 + (S.temp > 62 ? 1.2 : 0);
+    let toSpawn = rate * dt;
+    while (toSpawn > 0) {
+      if (toSpawn >= 1 || Math.random() < toSpawn) {
+        const r = rand(1.2, 2.4 + 4.2 * k);
+        bubbles.push({
+          x: rand(BODY.x1 + 22, BODY.x2 - 22), y: BODY.y2 - 8 - rand(0, 6),
+          r, vy: -(34 + r * 16 + k * 40), phase: rand(0, TAU), amp: rand(1, 4 + 4 * k),
+          grow: rand(0.2, 0.9) * k,
+        });
+      }
+      toSpawn -= 1;
+    }
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      b.y += b.vy * dt;
+      b.r += b.grow * dt;
+      b.phase += dt * 6;
+      if (b.y <= WATER_TOP + 2) {
+        ripple.push({ x: b.x, r: b.r, life: 0 });
+        if (Math.random() < 0.5 * k + 0.05) {
+          steam.push({
+            x: b.x, y: WATER_TOP - 2, vx: rand(-10, 10), vy: rand(-46, -22),
+            r: rand(3, 7), life: 0, max: rand(0.9, 1.7), a: rand(0.06, 0.16), seed: rand(0, 100),
+          });
+        }
+        if (Math.random() < 0.35) blip(rand(380, 900), 0.05, 0.035 * (0.4 + k));
+        bubbles.splice(i, 1);
+      }
+    }
+    for (let i = ripple.length - 1; i >= 0; i--) {
+      ripple[i].life += dt;
+      if (ripple[i].life > 0.5) ripple.splice(i, 1);
+    }
+
+    // 持续蒸汽
+    const emit = k * k * 20 + (k > 0 ? 1.5 : 0);
+    let e = emit * dt;
+    while (e > 0) {
+      if (e >= 1 || Math.random() < e) {
+        steam.push({
+          x: SPOUT().x + rand(-3, 3), y: SPOUT().y + rand(-2, 2),
+          vx: rand(-22, 4), vy: rand(-70, -34) * (0.6 + 0.7 * k),
+          r: rand(4, 8) * (0.8 + 0.7 * k),
+          life: 0, max: rand(1.6, 3.2),
+          a: rand(0.08, 0.22) * (0.5 + 0.6 * k),
+          seed: rand(0, 100),
+        });
+      }
+      e -= 1;
+    }
+    for (let i = steam.length - 1; i >= 0; i--) {
+      const p = steam[i];
+      p.life += dt;
+      if (p.life >= p.max) { steam.splice(i, 1); continue; }
+      p.vy *= (1 - 0.35 * dt);
+      p.vx += Math.sin(S.time * 1.6 + p.seed) * 16 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.r += 16 * dt;
+    }
+
+    // 声音随状态
+    if (audio.on && audio.ctx) {
+      const now = audio.ctx.currentTime;
+      audio.hissGain.gain.setTargetAtTime(0.02 + 0.11 * k * k, now, 0.25);
+      audio.rumbleGain.gain.setTargetAtTime(0.22 * S.flame, now, 0.25);
+    }
+
+    // 文字
+    setPhase(phaseFor(S.temp, S.phase));
+    elTemp.textContent = Math.round(S.temp);
+    elBar.style.width = (clamp((S.temp - COLD) / (BOIL - COLD), 0, 1) * 100).toFixed(1) + '%';
+  }
+
+  // ---------- 绘制 ----------
+  // 背景随时间慢慢从傍晚走到深夜
+  const FORCE_NIGHT = params.get('night') === '1';
+  function night() { return FORCE_NIGHT ? 1 : clamp((S.time - 40) / 260, 0, 1); }
+  function mixHex(h1, h2, t) {
+    const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
+    return 'rgb(' + Math.round(lerp(a >> 16, b >> 16, t)) + ',' +
+                    Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t)) + ',' +
+                    Math.round(lerp(a & 255, b & 255, t)) + ')';
+  }
+
+  function drawWindow(n) {
+    const x = 352, y = 78, w = 100, h = 136;
+
+    const sky = ctx.createLinearGradient(0, y, 0, y + h);
+    sky.addColorStop(0, mixHex('#33456e', '#0b1020', n));
+    sky.addColorStop(0.6, mixHex('#8a5a52', '#141a2e', n));
+    sky.addColorStop(1, mixHex('#e0864a', '#1c2438', n));
+    ctx.fillStyle = sky;
+    ctx.fillRect(x, y, w, h);
+
+    const sa = clamp((n - 0.3) / 0.4, 0, 1);
+    if (sa > 0.01) {
+      for (const s of stars) {
+        const a = sa * (0.55 + 0.45 * Math.sin(S.time * s.sp + s.ph));
+        ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x + s.x * w, y + s.y * h, s.r, 0, TAU); ctx.fill();
+      }
+    }
+
+    const ma = clamp((n - 0.4) / 0.4, 0, 1);
+    if (ma > 0.01) {
+      ctx.fillStyle = 'rgba(255,244,214,' + (0.88 * ma).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x + 68, y + 38 + (1 - ma) * 26, 9, 0, TAU); ctx.fill();
+    }
+
+    // 远处的屋顶
+    ctx.fillStyle = mixHex('#1b1614', '#09090b', n);
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x, y + h - 26); ctx.lineTo(x + 18, y + h - 40); ctx.lineTo(x + 34, y + h - 28);
+    ctx.lineTo(x + 52, y + h - 44); ctx.lineTo(x + 74, y + h - 30); ctx.lineTo(x + w, y + h - 38);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,0.035)';
+    ctx.fillRect(x, y, w, h);
+
+    ctx.strokeStyle = '#2e2620'; ctx.lineWidth = 6;
+    ctx.strokeRect(x, y, w, h);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h);
+    ctx.moveTo(x, y + h * 0.5); ctx.lineTo(x + w, y + h * 0.5);
+    ctx.stroke();
+    ctx.fillStyle = '#332a24';
+    ctx.fillRect(x - 8, y + h, w + 16, 7);
+
+    // 斜射进屋的天光
+    const day = 1 - n;
+    if (day > 0.02) {
+      const bg = ctx.createLinearGradient(x, y, x - 210, y + h + 190);
+      bg.addColorStop(0, 'rgba(255,214,170,' + (0.11 * day).toFixed(3) + ')');
+      bg.addColorStop(1, 'rgba(255,214,170,0)');
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x + w - 210, y + h + 190); ctx.lineTo(x - 210, y + h + 190);
+      ctx.closePath(); ctx.fill();
+
+      for (const m of motes) {
+        const my = (m.y + S.time * m.sp) % 1;
+        const mx = m.x + Math.sin(S.time * 0.3 + m.ph) * 0.02;
+        const a = 0.3 * day * Math.sin(Math.PI * my);
+        ctx.fillStyle = 'rgba(255,236,208,' + a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(x - 190 * my + mx * 110, y + h + 180 * my, m.r, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawClock() {
+    const cx0 = 86, cy0 = 148, r = 30;
+    ctx.fillStyle = '#221d1a';
+    ctx.beginPath(); ctx.arc(cx0, cy0, r + 4, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#3a322c'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx0, cy0, r, 0, TAU); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * TAU, r1 = i % 3 === 0 ? r - 8 : r - 5;
+      ctx.moveTo(cx0 + Math.sin(a) * r1, cy0 - Math.cos(a) * r1);
+      ctx.lineTo(cx0 + Math.sin(a) * (r - 2.5), cy0 - Math.cos(a) * (r - 2.5));
+    }
+    ctx.stroke();
+
+    const d = new Date();
+    const sec = d.getSeconds() + d.getMilliseconds() / 1000;
+    const min = d.getMinutes() + sec / 60;
+    const hr = (d.getHours() % 12) + min / 60;
+    const hand = (ang, len, w, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx0 - Math.sin(ang) * 4, cy0 + Math.cos(ang) * 4);
+      ctx.lineTo(cx0 + Math.sin(ang) * len, cy0 - Math.cos(ang) * len);
+      ctx.stroke();
+    };
+    hand(hr / 12 * TAU, r * 0.5, 3, 'rgba(243,233,220,0.85)');
+    hand(min / 60 * TAU, r * 0.72, 2, 'rgba(243,233,220,0.85)');
+    hand(Math.floor(sec) / 60 * TAU, r * 0.8, 1, '#ff8a4c');
+    ctx.fillStyle = '#ff8a4c';
+    ctx.beginPath(); ctx.arc(cx0, cy0, 2.2, 0, TAU); ctx.fill();
+  }
+
+  function drawBackground() {
+    const n = night();
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, mixHex('#1d1916', '#141110', n));
+    g.addColorStop(0.62, mixHex('#191513', '#121010', n));
+    g.addColorStop(1, '#100e0c');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 瓷砖缝
+    const stoveY = oy + 462 * scale, ts = 78 * scale;
+    ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = ox % ts; x < W; x += ts) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, stoveY); }
+    for (let y = stoveY % ts; y < stoveY; y += ts) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
+    ctx.stroke();
+
+    // 炉火映在墙上的光
+    const fl = S.flame * (0.86 + 0.14 * Math.sin(S.time * 11));
+    if (fl > 0.01) {
+      const fx = ox + 241 * scale, fy = oy + 430 * scale;
+      const gg = ctx.createRadialGradient(fx, fy, 10 * scale, fx, fy, 340 * scale);
+      gg.addColorStop(0, 'rgba(255,140,60,' + (0.11 * fl).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(255,140,60,0)');
+      ctx.fillStyle = gg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    drawWindow(n);
+    drawClock();
+    ctx.restore();
+  }
+
+  function drawStove() {
+    // 灶台
+    ctx.fillStyle = '#120f0d';
+    ctx.fillRect(-2000, 462, 4000, 4000);
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillRect(-2000, 462, 4000, 1.5);
+
+    // 炉架
+    ctx.strokeStyle = '#2b2725';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(136, 462); ctx.lineTo(150, 449);
+    ctx.lineTo(332, 449); ctx.lineTo(346, 462);
+    ctx.stroke();
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#3a3532';
+    ctx.beginPath();
+    for (let x = 176; x <= 306; x += 26) { ctx.moveTo(x, 449); ctx.lineTo(x, 444); }
+    ctx.stroke();
+  }
+
+  function drawFlame() {
+    const f = S.flame;
+    if (f <= 0.01) return;
+    const t = S.time;
+
+    // 火光
+    const gg = ctx.createRadialGradient(241, 448, 4, 241, 440, 190);
+    gg.addColorStop(0, 'rgba(255,150,60,' + (0.26 * f).toFixed(3) + ')');
+    gg.addColorStop(0.5, 'rgba(255,120,40,' + (0.07 * f).toFixed(3) + ')');
+    gg.addColorStop(1, 'rgba(255,120,40,0)');
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, 250, SW, 320);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const n = 15;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const x = lerp(172, 310, u);
+      const edge = 1 - Math.pow(Math.abs(u - 0.5) * 2, 2.4);
+      const flick = 0.72 + 0.2 * Math.sin(t * 9.1 + i * 1.7) + 0.14 * Math.sin(t * 15.7 + i * 0.9);
+      const h = (16 + 30 * edge) * flick * f;
+      const w = 8 + 5 * edge;
+      const sway = Math.sin(t * 5 + i * 2.1) * 2.4;
+
+      const g = ctx.createLinearGradient(0, 449, 0, 449 - h);
+      g.addColorStop(0, 'rgba(70,140,255,0.55)');
+      g.addColorStop(0.35, 'rgba(255,170,60,0.5)');
+      g.addColorStop(1, 'rgba(255,90,30,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(x - w, 449);
+      ctx.quadraticCurveTo(x - w * 0.9, 449 - h * 0.6, x + sway, 449 - h);
+      ctx.quadraticCurveTo(x + w * 0.9, 449 - h * 0.6, x + w, 449);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 各壶身的材质色
+  const MAT = {
+    steel:  ['#8f9aa6', '#dfe6ec', '#6c7682'],
+    enamel: ['#c9ccd2', '#f4f5f7', '#a9adb5'],
+    copper: ['#7a3f1c', '#e08b4a', '#5e2f15'],
+    clay:   ['#5e4636', '#9c7a62', '#47342a'],
+  };
+
+  // 壶嘴：根部伸进壶身内侧，由壶身盖住接缝
+  function drawSpout() {
+    const kind = K().body, sp = K().spout;
+    ctx.beginPath();
+    ctx.moveTo(204, 348);
+    ctx.lineTo(170, 322);
+    ctx.lineTo(152, 300);
+    ctx.lineTo(sp.x - 10, sp.y + 4);
+    ctx.lineTo(sp.x + 4, sp.y - 5);
+    ctx.lineTo(190, 284);
+    ctx.lineTo(226, 300);
+    ctx.closePath();
+    if (kind === 'glass') {
+      ctx.fillStyle = 'rgba(225,240,255,0.13)';
+      ctx.strokeStyle = 'rgba(232,244,255,0.42)';
+      ctx.lineWidth = 2;
+    } else {
+      const m = MAT[kind];
+      const sg = ctx.createLinearGradient(sp.x, sp.y, 176, 320);
+      sg.addColorStop(0, m[1]);
+      sg.addColorStop(1, m[0]);
+      ctx.fillStyle = sg;
+      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+      ctx.lineWidth = 1.5;
+    }
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function drawKettleBack() {
+    drawSpout();
+    bodyPath();
+    const kind = K().body;
+    if (kind === 'glass') {
+      ctx.fillStyle = 'rgba(210,235,255,0.045)';
+      ctx.fill();
+      return;
+    }
+    const m = MAT[kind];
+    const g = ctx.createLinearGradient(140, 0, 345, 0);
+    g.addColorStop(0, m[0]);
+    g.addColorStop(0.42, m[1]);
+    g.addColorStop(1, m[2]);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  function drawWater() {
+    const k = intensity();
+    ctx.save();
+    bodyPath();
+    ctx.clip();
+
+    const kind = K().body;
+    const t = K().tint;
+    if (kind !== 'glass') {
+      // 不透光的壶：水面只在壶口露出一点
+      ctx.fillStyle = 'rgba(190,225,255,0.16)';
+      ctx.fillRect(100, WATER_TOP - 6, 300, 12);
+    } else {
+      const g = ctx.createLinearGradient(0, WATER_TOP, 0, 452);
+      g.addColorStop(0, 'rgba(' + Math.round(lerp(96, t[0], k)) + ',' + Math.round(lerp(170, t[1], k)) + ',' + Math.round(lerp(235, t[2], k)) + ',0.34)');
+      g.addColorStop(1, 'rgba(' + Math.round(lerp(40, 84, k)) + ',' + Math.round(lerp(96, 140, k)) + ',' + Math.round(lerp(190, 210, k)) + ',0.5)');
+      ctx.fillStyle = g;
+      ctx.fillRect(100, WATER_TOP, 300, 200);
+    }
+
+    // 水面
+    const amp = 1.2 + 5.5 * k;
+    ctx.beginPath();
+    ctx.moveTo(100, 470);
+    for (let x = 100; x <= 400; x += 6) {
+      const y = WATER_TOP + Math.sin(x * 0.045 + S.time * (2 + 5 * k)) * amp
+                          + Math.sin(x * 0.09 - S.time * (3 + 6 * k)) * amp * 0.45;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(400, 470);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(190,225,255,0.12)';
+    ctx.fill();
+
+    ctx.beginPath();
+    for (let x = 100; x <= 400; x += 6) {
+      const y = WATER_TOP + Math.sin(x * 0.045 + S.time * (2 + 5 * k)) * amp
+                          + Math.sin(x * 0.09 - S.time * (3 + 6 * k)) * amp * 0.45;
+      if (x === 100) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(235,248,255,0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // 气泡
+    if (K().glass) for (const b of bubbles) {
+      const x = b.x + Math.sin(b.phase) * b.amp;
+      ctx.beginPath();
+      ctx.arc(x, b.y, b.r, 0, TAU);
+      ctx.strokeStyle = 'rgba(240,250,255,0.55)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
+      ctx.fill();
+    }
+
+    // 水面涟漪
+    for (const r of ripple) {
+      const a = 1 - r.life / 0.5;
+      ctx.beginPath();
+      ctx.ellipse(r.x, WATER_TOP + 1, r.r + r.life * 22, 1.2 + r.life * 5, 0, 0, TAU);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.4 * a).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawKettleFront() {
+    const kettle = K(), kind = kettle.body;
+
+    // 提手
+    ctx.lineCap = 'round';
+    if (kettle.handle === 'side') {
+      ctx.beginPath();
+      ctx.moveTo(322, 282);
+      ctx.bezierCurveTo(394, 272, 398, 398, 320, 404);
+      ctx.strokeStyle = kind === 'glass' ? '#26221f' : (kind === 'enamel' ? '#3a3d44' : '#2a211c');
+      ctx.lineWidth = 15;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    } else {
+      // 顶部提梁
+      ctx.beginPath();
+      ctx.moveTo(196, 262);
+      ctx.bezierCurveTo(190, 150, 292, 150, 286, 262);
+      ctx.strokeStyle = kind === 'copper' ? '#3b2214' : '#24201d';
+      ctx.lineWidth = 12;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // 壶身轮廓
+    bodyPath();
+    if (kind === 'glass') {
+      ctx.strokeStyle = 'rgba(232,244,255,0.42)';
+      ctx.lineWidth = 2.2;
+    } else {
+      ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+      ctx.lineWidth = 1.6;
+    }
+    ctx.stroke();
+
+    // 高光
+    ctx.save();
+    bodyPath();
+    ctx.clip();
+    const hl = ctx.createLinearGradient(160, 0, 215, 0);
+    hl.addColorStop(0, 'rgba(255,255,255,0)');
+    hl.addColorStop(0.5, kind === 'glass' ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.30)');
+    hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl;
+    ctx.fillRect(150, 250, 70, 210);
+    ctx.restore();
+
+    // 陶壶的一圈釉线
+    if (kind === 'clay') {
+      ctx.save();
+      bodyPath();
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(240,222,200,0.28)';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(100, 318); ctx.lineTo(400, 318); ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(100, 328); ctx.lineTo(400, 328); ctx.stroke();
+      ctx.restore();
+    }
+
+    // 壶底
+    const bg = ctx.createLinearGradient(0, 444, 0, 462);
+    bg.addColorStop(0, '#4a443f');
+    bg.addColorStop(1, '#211d1b');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.roundRect(150, 446, 182, 14, 5);
+    ctx.fill();
+
+    // 壶盖（开了会跳）
+    const dy = -S.lid * (1.2 + Math.abs(Math.sin(S.time * 34)) * 2.2);
+    ctx.save();
+    ctx.translate(0, dy);
+    const lidTop = kind === 'copper' ? 226 : kind === 'clay' ? 238 : 226;
+    ctx.beginPath();
+    ctx.moveTo(190, 252);
+    ctx.quadraticCurveTo(192, lidTop + 2, 241, lidTop);
+    ctx.quadraticCurveTo(290, lidTop + 2, 292, 252);
+    ctx.closePath();
+    const lg = ctx.createLinearGradient(190, 0, 292, 0);
+    if (kind === 'glass') {
+      lg.addColorStop(0, '#3b3632'); lg.addColorStop(0.45, '#6a625b'); lg.addColorStop(1, '#2a2623');
+    } else {
+      const m = MAT[kind];
+      lg.addColorStop(0, m[0]); lg.addColorStop(0.45, m[1]); lg.addColorStop(1, m[2]);
+    }
+    ctx.fillStyle = lg;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(229, lidTop - 14, 24, 16, 6);
+    ctx.fillStyle = kind === 'glass' ? '#2c2825' : MAT[kind][0];
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSteam() {
+    for (const p of steam) {
+      const t = p.life / p.max;
+      const a = p.a * Math.sin(Math.PI * Math.pow(t, 0.7)) ;
+      if (a <= 0.002) continue;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function drawVignette() {
+    const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.78);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,0.5)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawBackground();
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
+    drawStove();
+    drawFlame();
+    drawKettleBack();
+    drawWater();
+    drawKettleFront();
+    drawSteam();
+    ctx.restore();
+    drawVignette();
+  }
+
+  // ---------- 主循环 ----------
+  let last = performance.now();
+  let statTimer = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    update(dt);
+    draw();
+    statTimer += dt;
+    if (statTimer > 1) {
+      statTimer = 0;
+      elStats.innerHTML = '已烧开 ' + S.boiled + ' 壶<br>盯着它看了 ' + fmt(S.stared);
+      save();
+    }
+    requestAnimationFrame(frame);
+  }
+  elStats.innerHTML = '已烧开 ' + S.boiled + ' 壶<br>盯着它看了 ' + fmt(S.stared);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
