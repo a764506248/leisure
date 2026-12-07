@@ -200,11 +200,51 @@
     overflow:hidden;clip-path:inset(50%);white-space:nowrap;
   }
   @media (max-width:520px){
-    .top{text-align:left;padding-right:104px}
-    .stats{bottom:auto;top:max(78px,calc(env(safe-area-inset-top) + 78px));left:0;right:0;text-align:left;padding:0 20px}
-    .corner{bottom:auto;top:max(104px,calc(env(safe-area-inset-top) + 104px));right:12px}
-    .lang{right:12px}
-    .picker{top:max(140px,calc(env(safe-area-inset-top) + 140px));left:0;right:0;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 4px;padding:0 10px}
+    /* 手机上只留标题和副标题，其余控件收进一行，把画面让给水壶 */
+    .top{text-align:left;padding:0 20px}
+    .top h1{font-size:.95rem;letter-spacing:.02em;padding-right:92px;line-height:1.25}
+    .top p{margin-top:4px;font-size:11px}
+
+    /* 右上角：语言切换 */
+    .lang{top:max(14px,env(safe-area-inset-top));right:12px}
+    .lang a{padding:5px 11px}
+
+    /* 统计收成一行小字，紧贴标题下方 */
+    .stats{
+      bottom:auto;top:max(66px,calc(env(safe-area-inset-top) + 66px));
+      left:0;right:0;text-align:left;padding:0 20px;
+      font-size:11px;letter-spacing:.04em;line-height:1.5;
+    }
+    .stats br{display:none}
+    .stats .sep{margin:0 8px}
+
+    /* 按钮收成一行，排在统计下面 */
+    .corner{
+      bottom:auto;top:max(90px,calc(env(safe-area-inset-top) + 90px));
+      left:12px;right:auto;gap:6px;
+    }
+    .corner button{padding:6px 10px;font-size:11px;letter-spacing:.04em}
+
+    /* 壶名：横向单行，可滑动，不换行 */
+    .picker{
+      top:max(130px,calc(env(safe-area-inset-top) + 130px));
+      left:0;right:0;transform:none;
+      flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;
+      gap:0 2px;padding:0 12px;
+      overflow-x:auto;scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+    }
+    .picker::-webkit-scrollbar{display:none}
+    .picker button{flex:none;padding:6px 8px;font-size:11px;letter-spacing:.04em;gap:6px}
+    .picker button::before{width:6px;height:6px}
+
+    /* 底部只留状态一句，提示语淡到几乎看不见 */
+    .readout{bottom:max(22px,calc(env(safe-area-inset-bottom) + 22px));padding:0 20px}
+    .temp{font-size:clamp(34px,11vw,48px)}
+    .phase{margin-top:6px;font-size:13px}
+    .bar{margin-top:10px}
+    /* 提示语在手机上不显示：点一下水壶自然就明白了 */
+    .hint{display:none}
   }
 </style>
 </head>
@@ -406,10 +446,9 @@
   function detectLang() {
     const q = params.get('lang');
     if (q === 'en' || q === 'cn' || q === 'zh' || q === 'zh-CN') return q === 'en' ? 'en' : 'zh-CN';
-    // 取所在目录名：/cn、/kettle/cn/ 都能识别，其余（含 /en、/）默认英文
     const seg = location.pathname.split('/').filter(Boolean);
-    const dir = seg.length && !/\.html?$/.test(seg[seg.length - 1]) ? seg[seg.length - 1] : seg[seg.length - 2];
-    if (dir === 'cn' || dir === 'zh') return 'zh-CN';
+    // /cn 或 /cn/ 视为中文，其余（含 /en、/）默认英文
+    if (seg[0] === 'cn' || seg[0] === 'zh') return 'zh-CN';
     return 'en';
   }
 
@@ -906,7 +945,7 @@
 
   function statsHTML() {
     const unit = S.boiled === 1 ? t('boiledUnit') : t('boiledUnitPlural');
-    return t('boiledCount') + S.boiled + unit + '<br>' + t('staredFor') + fmt(S.stared);
+    return t('boiledCount') + S.boiled + unit + '<br><span class="sep"></span>' + t('staredFor') + fmt(S.stared);
   }
   btnAgain.textContent = t('again');
 
