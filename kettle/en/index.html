@@ -446,9 +446,11 @@
   function detectLang() {
     const q = params.get('lang');
     if (q === 'en' || q === 'cn' || q === 'zh' || q === 'zh-CN') return q === 'en' ? 'en' : 'zh-CN';
+    // 取所在目录名：/cn、/kettle/cn/ 都能识别，其余（含 /en、/）默认英文
     const seg = location.pathname.split('/').filter(Boolean);
-    // /cn 或 /cn/ 视为中文，其余（含 /en、/）默认英文
-    if (seg[0] === 'cn' || seg[0] === 'zh') return 'zh-CN';
+    const last = seg.length ? seg[seg.length - 1] : '';
+    const dir = /\.html?$/.test(last) ? (seg[seg.length - 2] || '') : last;
+    if (dir === 'cn' || dir === 'zh') return 'zh-CN';
     return 'en';
   }
 
